@@ -25,7 +25,7 @@ def to_excel_bytes(df: pd.DataFrame) -> bytes:
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         df.to_excel(writer, index=False, sheet_name="Hasil_Aturan_Asosiasi")
     return buffer.getvalue()
-    
+
 def create_template_excel_bytes() -> bytes:
     """Membuat file template Excel kosong dengan 11 kolom wajib + 1 baris contoh."""
     template_data = pd.DataFrame(
@@ -70,6 +70,13 @@ def main() -> None:
 
         uploaded_file = None
         if data_source == "Upload File Excel / CSV Baru":
+            st.download_button(
+                label="📄 Download Template Excel (.xlsx)",
+                data=create_template_excel_bytes(),
+                file_name="Template_Dataset_WiFi.xlsx",
+                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                help="Gunakan template ini agar nama kolom sesuai dengan format yang didukung aplikasi.",
+            )
             uploaded_file = st.file_uploader("Pilih file (.xlsx / .csv)", type=["xlsx", "xls", "csv"])
 
         st.divider()
