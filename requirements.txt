@@ -1,0 +1,6 @@
+streamlit
+pandas
+mlxtend
+openpyxl
+plotly
+pyyaml

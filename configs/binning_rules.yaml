@@ -1,0 +1,30 @@
+umur_perangkat_tahun:
+  bins: [-1, 2, 5, 100]
+  labels:
+    - "Umur=Baru (<=2 Thn)"
+    - "Umur=Menengah (3-5 Thn)"
+    - "Umur=Lama (>5 Thn)"
+jumlah_ap_gedung:
+  bins: [0, 10, 25, 1000]
+  labels:
+    - "Gedung=Sepi (<=10 AP)"
+    - "Gedung=Sedang (11-25 AP)"
+    - "Gedung=Padat (>25 AP)"
+avg_clients:
+  bins: [-1, 2.0, 6.0, 1000]
+  labels:
+    - "AvgClient=Rendah (<=2)"
+    - "AvgClient=Sedang (2-6)"
+    - "AvgClient=Tinggi (>6)"
+peak_user:
+  bins: [-1, 30, 75, 10000]
+  labels:
+    - "Peak=Rendah (<=30)"
+    - "Peak=Sedang (31-75)"
+    - "Peak=Tinggi (>75)"
+spike_ratio:
+  bins: [-1, 10.0, 25.0, 100000]
+  labels:
+    - "Spike=Stabil (<=10x)"
+    - "Spike=Sedang (10-25x)"
+    - "Spike=Ekstrem (>25x)"
