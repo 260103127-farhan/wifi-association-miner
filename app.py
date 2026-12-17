@@ -32,8 +32,8 @@ def create_template_excel_bytes() -> bytes:
         [
             {
                 "AP_ID": "AP_0001",
-                "Unit_Anon": "Unit_01",
-                "Gedung_Anon": "Gedung_01",
+                "Nama_Unit": "Unit_01",
+                "Nama_Gedung": "Gedung_01",
                 "Area_Deployment": "Indoor",
                 "Vendor": "Aruba",
                 "Generasi_WiFi": "Wi-Fi 6",

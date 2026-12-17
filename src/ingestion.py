@@ -5,8 +5,8 @@ import pandas as pd
 
 REQUIRED_COLUMNS = [
     "AP_ID",
-    "Unit_Anon",
-    "Gedung_Anon",
+    "Nama_Unit",
+    "Nama_Gedung",
     "Area_Deployment",
     "Vendor",
     "Generasi_WiFi",
@@ -79,8 +79,8 @@ def clean_basic(df: pd.DataFrame) -> pd.DataFrame:
     cleaned = df.copy()
     text_cols = [
         "AP_ID",
-        "Unit_Anon",
-        "Gedung_Anon",
+        "Nama_Unit",
+        "Nama_Gedung",
         "Area_Deployment",
         "Vendor",
         "Generasi_WiFi",
