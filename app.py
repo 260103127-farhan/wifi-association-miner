@@ -25,7 +25,30 @@ def to_excel_bytes(df: pd.DataFrame) -> bytes:
     with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
         df.to_excel(writer, index=False, sheet_name="Hasil_Aturan_Asosiasi")
     return buffer.getvalue()
-
+    
+def create_template_excel_bytes() -> bytes:
+    """Membuat file template Excel kosong dengan 11 kolom wajib + 1 baris contoh."""
+    template_data = pd.DataFrame(
+        [
+            {
+                "AP_ID": "AP_0001",
+                "Unit_Anon": "Unit_01",
+                "Gedung_Anon": "Gedung_01",
+                "Area_Deployment": "Indoor",
+                "Vendor": "Aruba",
+                "Generasi_WiFi": "Wi-Fi 6",
+                "Umur_Perangkat_Tahun": 3,
+                "Jumlah_AP_Gedung": 12,
+                "Avg_Clients": 4.5,
+                "Peak_User": 45,
+                "Spike_Ratio": 10.0,
+            }
+        ]
+    )
+    buffer = io.BytesIO()
+    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
+        template_data.to_excel(writer, index=False, sheet_name="Data_WiFi_Bersih")
+    return buffer.getvalue()
 
 def main() -> None:
     st.title("📡 Analisis Aturan Asosiasi Monitoring Access Point WiFi")
